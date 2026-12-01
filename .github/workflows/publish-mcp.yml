@@ -1,0 +1,41 @@
+name: Publish MCP Registry entries
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.1
+    steps:
+      - uses: actions/checkout@v5
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+      - name: Verify and install the registry publisher
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=mcp-publisher_linux_amd64.tar.gz
+          release="https://github.com/modelcontextprotocol/registry/releases/download/$MCP_PUBLISHER_VERSION"
+          curl -fsSLO "$release/$archive"
+          curl -fsSLO "$release/$archive.sigstore.json"
+          cosign verify-blob --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$MCP_PUBLISHER_VERSION" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com "$archive"
+          tar xzf "$archive" mcp-publisher
+          install -m 755 mcp-publisher "$RUNNER_TEMP/mcp-publisher"
+      - name: Publish the three hosted servers
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          ./mcp-publisher login github-oidc
+          for server in baanme tpn mapscale; do
+            jq --arg name "io.github.realtytable/$server" \
+              --arg repository "https://github.com/$GITHUB_REPOSITORY" \
+              '.name = $name | .repository = {url: $repository, source: "github"}' \
+              "$GITHUB_WORKSPACE/mcp/$server/server.json" > server.json
+            ./mcp-publisher validate
+            ./mcp-publisher publish
+          done
