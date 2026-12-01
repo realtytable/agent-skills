@@ -1,0 +1,14 @@
+{
+	"$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+	"name": "com.baanme/property-search",
+	"title": "BaanMe",
+	"description": "Search public BaanMe homes for rent and sale in Thailand.",
+	"version": "1.0.0",
+	"websiteUrl": "https://baanme.com",
+	"remotes": [
+		{
+			"type": "streamable-http",
+			"url": "https://api.thaipropertiesnetwork.com/mcp"
+		}
+	]
+}

@@ -1,0 +1,14 @@
+{
+	"$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+	"name": "io.mapscale/maps",
+	"title": "MapScale",
+	"description": "Thailand maps, geocoding, autocomplete, routing, and MapLibre quickstarts.",
+	"version": "0.1.0",
+	"websiteUrl": "https://mapscale.io",
+	"remotes": [
+		{
+			"type": "streamable-http",
+			"url": "https://api.mapscale.io/mcp"
+		}
+	]
+}
