@@ -21,3 +21,10 @@ gemini extensions install https://github.com/realtytable/agent-skills
 ```
 
 The extension installs the skills. Add the hosted MCP endpoints separately when you need live tools.
+
+## Grok Build
+
+The Grok Build plugin bundles the three skills in this repository. The table
+above lists the production endpoints and access requirements for each workflow.
+Connect those endpoints separately for live MCP tools. The plugin adds no hooks
+or executables.

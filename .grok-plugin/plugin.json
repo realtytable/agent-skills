@@ -1,0 +1,7 @@
+{
+  "name": "realtytable-agent-skills",
+  "version": "1.0.0",
+  "description": "Search for homes with BaanMe, match client briefs to TPN co-agent listings, and build Thailand maps with MapScale.",
+  "author": { "name": "RealtyTable" },
+  "homepage": "https://github.com/realtytable/agent-skills"
+}
