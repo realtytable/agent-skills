@@ -13,3 +13,11 @@ npx skills add realtytable/agent-skills
 | [MapScale Thailand](skills/mapscale-thailand/SKILL.md) | `https://api.mapscale.io/mcp` | Public mapping helpers. Account tools require an API key. |
 
 The [MCP manifests](mcp) describe the production Streamable HTTP servers.
+
+## Gemini CLI
+
+```sh
+gemini extensions install https://github.com/realtytable/agent-skills
+```
+
+The extension installs the skills. Add the hosted MCP endpoints separately when you need live tools.
